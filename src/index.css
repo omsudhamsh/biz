@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --surface: 255 255 255;
+    --surface-2: 241 245 249;
+    --ink: 15 23 42;
+    --muted: 51 65 85;
+    --line: 226 232 240;
+    --brand: 15 41 74;
+    --brand-dark: 11 31 56;
+    --brand-soft: 232 238 246;
+    --accent: 4 120 87;
+    --accent-hover: 3 107 79;
+    --accent-soft: 236 253 245;
+    --on-brand: 255 255 255;
+    --success: 21 128 61;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 15 23 42;
+    --surface: 30 41 59;
+    --surface-2: 51 65 85;
+    --ink: 248 250 252;
+    --muted: 203 213 225;
+    --line: 71 85 105;
+    --brand: 147 197 253;
+    --brand-dark: 191 219 254;
+    --brand-soft: 30 58 95;
+    --accent: 52 211 153;
+    --accent-hover: 34 197 94;
+    --accent-soft: 6 78 59;
+    --on-brand: 15 23 42;
+    --success: 74 222 128;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-ink antialiased;
+    font-size: 17px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-sans font-bold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgb(var(--brand));
+    color: rgb(var(--on-brand));
+  }
+
+  .font-telugu {
+    line-height: 1.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-4 sm:px-6 lg:px-8;
+  }
+
+  .section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 rounded-md border border-line bg-brand-soft px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-brand-dark;
+  }
+
+  .section-title {
+    @apply text-3xl leading-[1.15] sm:text-4xl lg:text-[2.75rem];
+  }
+
+  .section-intro {
+    @apply mt-4 max-w-2xl text-[17px] leading-relaxed text-muted;
+  }
+
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold leading-tight transition-colors duration-150 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-on-brand hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply btn border border-line bg-surface text-ink hover:border-brand/50 hover:bg-surface-2;
+  }
+
+  .btn-accent {
+    @apply btn bg-accent text-on-brand hover:bg-accent-hover;
+  }
+
+  .btn-whatsapp {
+    @apply btn text-white;
+    /* Deep WhatsApp green: 5.9:1 contrast with white text (AA). */
+    background-color: #0e7166;
+  }
+
+  .btn-whatsapp:hover {
+    background-color: #0a5d55;
+  }
+
+  .btn-ghost {
+    @apply btn text-ink hover:bg-brand-soft;
+  }
+
+  .icon-button {
+    @apply inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-line bg-surface text-brand transition-colors duration-150 hover:border-brand/50 hover:bg-surface-2 focus-visible:outline-none;
+  }
+
+  .chip {
+    @apply inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1 text-xs font-semibold text-muted;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-md bg-brand px-5 py-3 text-sm font-semibold text-on-brand transition-transform duration-150 focus:translate-y-0;
+  }
+
+  .lang-toggle {
+    @apply flex items-center gap-0.5 rounded-md border border-line bg-surface-2 p-1;
+  }
+
+  .lang-toggle button {
+    @apply min-h-[44px] rounded-sm px-3.5 py-1.5 text-xs font-semibold text-muted transition-colors duration-150;
+  }
+
+  .lang-toggle button[aria-pressed='true'] {
+    @apply bg-surface text-brand-dark;
+  }
+
+  .nav-link {
+    @apply inline-flex min-h-[44px] items-center rounded-md px-3 text-sm font-semibold text-brand transition-colors duration-150 hover:bg-surface-2 hover:text-brand-dark;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-[80] bg-[#0f172a]/60;
+  }
+
+  .modal-dialog {
+    @apply relative z-[90] flex max-h-[92svh] w-full flex-col overflow-hidden rounded-t-lg border border-line bg-surface sm:max-h-[86vh] sm:max-w-2xl sm:rounded-lg;
+  }
+
+  .doc-list {
+    @apply list-none space-y-0;
+  }
+
+  .doc-item {
+    @apply flex gap-3 border-b border-line/80 py-3 text-[15px] leading-relaxed last:border-b-0;
+  }
+
+  .doc-number {
+    @apply mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-soft text-[11px] font-bold text-brand-dark;
+  }
+}
+
+/* Telugu stacks diacritics above and below the line, so give prose extra
+   leading. This sits outside the layers and overrides Tailwind's leading
+   utilities when the page is in Telugu. */
+:lang(te) :where(p, li) {
+  line-height: 1.75;
+}
+
+/* Lenis recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Keep dark-mode form controls readable */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+.qr-dialog::backdrop {
+  background: rgb(15 23 42 / 65%);
+}

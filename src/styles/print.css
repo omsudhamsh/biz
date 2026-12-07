@@ -1,0 +1,120 @@
+/*
+ * Print rules for the document checklist modal and the Bhu Bharathi checklist.
+ * `printSection()` sets data-print-target on <body> while the dialog is open.
+ */
+/* A print-only copy of a section (used by the land records checklist). */
+.print-only-panel {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body[data-print-target] {
+    color: #111 !important;
+  }
+
+  body[data-print-target] * {
+    visibility: hidden !important;
+  }
+
+  body[data-print-target] .printable {
+    display: none !important;
+  }
+
+  body[data-print-target='docs'] [data-print-section='docs'],
+  body[data-print-target='docs'] [data-print-section='docs'] *,
+  body[data-print-target='land'] [data-print-section='land'],
+  body[data-print-target='land'] [data-print-section='land'] * {
+    visibility: visible !important;
+  }
+
+  body[data-print-target='docs'] [data-print-section='docs'],
+  body[data-print-target='land'] [data-print-section='land'] {
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  body[data-print-target] .printable,
+  body[data-print-target] .printable * {
+    color: #111 !important;
+    background: transparent !important;
+    border-color: #c7c7c7 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  body[data-print-target] .print-only {
+    display: block !important;
+  }
+
+  body[data-print-target] .print-hide,
+  body[data-print-target] .no-print {
+    display: none !important;
+  }
+
+  /* Let the modal content escape its fixed/scroll container while printing. */
+  body[data-print-target='docs'] .modal-shell {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  body[data-print-target='docs'] .modal-backdrop {
+    display: none !important;
+  }
+
+  body[data-print-target='docs'] .modal-dialog {
+    position: static !important;
+    display: block !important;
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  body[data-print-target] .print-title {
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  body[data-print-target] .print-list {
+    margin: 6mm 0 0;
+    padding-left: 6mm;
+    list-style: decimal;
+  }
+
+  body[data-print-target] .print-list li {
+    margin: 2.2mm 0;
+    font-size: 11.5pt;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+
+  body[data-print-target] .print-muted {
+    color: #4b4b4b !important;
+    font-size: 9.5pt;
+  }
+
+  body[data-print-target] a {
+    text-decoration: none !important;
+  }
+
+  body[data-print-target] .print-divider {
+    margin: 5mm 0;
+    border-top: 1px solid #c7c7c7;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-ssr
+dist-debug
+dist-ssr-debug
+shots
+.DS_Store
+*.local
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
